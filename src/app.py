@@ -87,7 +87,7 @@ toc = "".join('<a href="#chapitre-%d"><b>%d</b>%s</a>' % (c["n"], c["n"], html.e
 
 HOME = '''<section class="view home" id="v-accueil" hidden>
 %s
-<div class="cta"><a class="btn main" id="start" href="#chapitre-1">Commencer la lecture</a><a class="btn" id="resume" href="#chapitre-1" hidden>Reprendre</a></div>
+<div class="cta"><a class="btn main" href="film.html">▶ Le film interactif</a><a class="btn" id="start" href="#chapitre-1">Lire le livre</a><a class="btn" id="resume" href="#chapitre-1" hidden>Reprendre</a></div>
 <h2 class="sect">Les chapitres</h2>
 <div class="cards">%s</div>
 <p class="note">Touchez une scène pour la plier ou la déplier. Les boutons « Séquence » ouvrent les extraits filmés.</p>

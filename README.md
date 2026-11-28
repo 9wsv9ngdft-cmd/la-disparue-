@@ -8,6 +8,7 @@ Adaptation interactive de *La Disparue*, version film noir & épouvante. On y li
 
 | Dossier | Contenu |
 | :--- | :--- |
+| `film.html` | **Le film interactif** : une version narrée à voix haute, avec bande-son générée en direct, mouvements de caméra, sous-titres et 11 moments où le lecteur agit (essuyer la vitre, fouiller, éclairer le tableau, freiner, poser le carnet…). |
 | `index.html` | La web app : couverture, 8 chapitres, écran de fin, mode lampe torche, sommaire, taille du texte. |
 | `popup/` | Le livre pop-up 3D seul : le lecteur `livre_popup_3d.html` et les 10 scènes autonomes `popup_0X_*.html`. |
 | `anim/` | Les 13 animations SVG en boucle et leur page d'aperçu `apercu.html`. |
@@ -41,6 +42,7 @@ cd src
 python3 popup.py ../popup         # livre pop-up (les vidéos sont dans ../media)
 python3 anims.py ../anim          # animations SVG + apercu.html
 python3 app.py /tmp/app ../popup ../anim   # web app (attend un dossier media/ dans ../popup)
+python3 film.py ..                         # film interactif
 ```
 
 Après la régénération du livre pop-up, les pages de `popup/` pointent vers `media/`. Dans ce dépôt, elles pointent vers `../media/`.
