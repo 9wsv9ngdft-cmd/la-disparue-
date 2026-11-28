@@ -251,8 +251,15 @@ html,body{height:100%;overflow:hidden;background:#000;touch-action:manipulation;
 #gate h1{font:normal clamp(42px,11vw,96px)/1 Georgia,serif;letter-spacing:.12em;margin:0 0 10px;color:#ece5d6}
 #gate p{color:#a39d90;font:17px/1.5 Georgia,serif;max-width:28em;margin:6px auto}
 #gate .gbtn{height:52px;padding:0 28px;font-size:17px;margin:8px}
-#gate .gbtn.main,#end .gbtn.main{background:#c1121f;border-color:#c1121f;color:#fff}
+#gate .gbtn.main,#end .gbtn.main,#vox .gbtn.main{background:#c1121f;border-color:#c1121f;color:#fff}
 #gate small{display:block;color:#6d6a63;margin-top:18px;font:13px Georgia,serif}
+#vox{z-index:8;background:rgba(0,0,0,.96);overflow-y:auto;justify-content:flex-start;padding-top:max(40px,8vh)}
+#vox h2{font:normal 26px Georgia,serif;color:#ece5d6;margin:0 0 6px}
+.vx-tip{color:#8d877b;font:14px/1.5 Georgia,serif;max-width:30em;margin:8px auto}
+#voxlist{display:flex;flex-direction:column;gap:6px;width:min(100%,420px);margin:10px 0}
+.vx{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:#0e0f12;border:1px solid #2b2a27;color:#ece5d6;font:16px Georgia,serif;padding:12px 14px;min-height:48px;text-align:left;cursor:pointer}
+.vx small{color:#8d877b;font-size:12px;white-space:nowrap}.vx.cur{border-color:#c1121f;box-shadow:0 0 0 1px #c1121f}
+.vx-empty{color:#8d877b}
 #toc{z-index:8;background:rgba(0,0,0,.95);gap:2px}
 #toc button{background:none;border:0;color:#ece5d6;font:clamp(17px,4.4vw,22px) Georgia,serif;padding:10px 14px;min-height:44px;display:flex;gap:14px;align-items:baseline;width:min(100%,460px);text-align:left;cursor:pointer}
 #toc button b{font:normal 13px 'Courier New',monospace;color:#c1121f;width:20px}
@@ -325,26 +332,36 @@ function tick(){const C=AU.C;if(!C)return;const t=C.currentTime;
   if(t>AU.sT){AU.sHi=!AU.sHi;AU.so.frequency.setTargetAtTime(AU.sHi?960:690,t,.05);AU.sT=t+.55;}}
 const MIX=__MIX__;
 function mix(name){if(!AU.C)return;const p=MIX[name]||{},t=AU.C.currentTime;['rain','wind','drone','buzz','siren','pad','ring','heart','birds'].forEach(k=>AU[k].gain.setTargetAtTime(p[k]||0,t,.9));AU.bpm=p.bpm||70;}
-function master(){if(!AU.C)return;AU.m.gain.setTargetAtTime(st.sound?(st.speaking?.5:.85):0,AU.C.currentTime,.3);}
+function master(){if(!AU.C)return;AU.m.gain.setTargetAtTime(st.sound?(st.speaking?.3:.7):0,AU.C.currentTime,st.speaking?.15:.6);}
 function cue(c){if(!AU.C||!st.sound)return;const C=AU.C,t=C.currentTime+.02;
-  if(c==='crash'){const b=nburst(t,1.8,1.4,'lowpass',6000);b.frequency.exponentialRampToValueAtTime(140,t+1.6);thump(t,2,AU.m,60);thump(t+.08,1.5,AU.m,48);for(let k=0;k<7;k++)nburst(t+.05+Math.random()*.5,.08,.5,'highpass',4500);}
-  else if(c==='clack'){nburst(t,.05,.9,'highpass',1800);nburst(t+.13,.06,.7,'highpass',1300);thump(t+.13,.5,AU.m,120);}
-  else if(c==='creak'){const o=C.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(60,t);for(let k=1;k<14;k++)o.frequency.setValueAtTime(55+Math.random()*45,t+k*.1);const b=C.createBiquadFilter();b.type='bandpass';b.frequency.value=650;b.Q.value=9;o.connect(b);env(b,t,.7,.08,1.4).connect(AU.m);o.start(t);o.stop(t+1.6);}
-  else if(c==='sting'){[220,233.1,329.6].forEach(f=>{const o=C.createOscillator();o.type='sawtooth';o.frequency.value=f;const b=C.createBiquadFilter();b.type='lowpass';b.frequency.setValueAtTime(300,t);b.frequency.exponentialRampToValueAtTime(3200,t+.5);o.connect(b);env(b,t,.18,.03,1.6).connect(AU.m);o.start(t);o.stop(t+1.8);});}
-  else if(c==='thump'){thump(t,1.6,AU.m,55);}
-  else if(c==='push'){thump(t,1.4,AU.m,80);nburst(t,.18,.5,'lowpass',900);}
-  else if(c==='thud'){nburst(t,.12,.7,'lowpass',500);}
-  else if(c==='type'){nburst(t,.018,.22,'bandpass',2600);}
-  else if(c==='wind'){const b=nburst(t,2.6,.5,'bandpass',300);b.frequency.exponentialRampToValueAtTime(1200,t+2);}}
+  if(c==='crash'){const b=nburst(t,1.8,.7,'lowpass',5000);b.frequency.exponentialRampToValueAtTime(140,t+1.6);thump(t,1,AU.m,60);thump(t+.08,.7,AU.m,48);for(let k=0;k<6;k++)nburst(t+.05+Math.random()*.5,.08,.2,'highpass',4500);}
+  else if(c==='clack'){nburst(t,.05,.4,'highpass',1800);nburst(t+.13,.06,.3,'highpass',1300);thump(t+.13,.25,AU.m,120);}
+  else if(c==='creak'){const o=C.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(60,t);for(let k=1;k<14;k++)o.frequency.setValueAtTime(55+Math.random()*45,t+k*.1);const b=C.createBiquadFilter();b.type='bandpass';b.frequency.value=650;b.Q.value=9;o.connect(b);env(b,t,.3,.08,1.4).connect(AU.m);o.start(t);o.stop(t+1.6);}
+  else if(c==='sting'){[220,233.1,329.6].forEach(f=>{const o=C.createOscillator();o.type='sawtooth';o.frequency.value=f;const b=C.createBiquadFilter();b.type='lowpass';b.frequency.setValueAtTime(300,t);b.frequency.exponentialRampToValueAtTime(3200,t+.5);o.connect(b);env(b,t,.08,.03,1.6).connect(AU.m);o.start(t);o.stop(t+1.8);});}
+  else if(c==='thump'){thump(t,.8,AU.m,55);}
+  else if(c==='push'){thump(t,.8,AU.m,80);nburst(t,.18,.25,'lowpass',900);}
+  else if(c==='thud'){nburst(t,.12,.3,'lowpass',500);}
+  else if(c==='type'){nburst(t,.018,.1,'bandpass',2600);}
+  else if(c==='wind'){const b=nburst(t,2.6,.2,'bandpass',300);b.frequency.exponentialRampToValueAtTime(1200,t+2);}}
 /* ---------- narration ---------- */
 const SY=window.speechSynthesis;let VOICE=null;
-function pickVoice(){if(!SY)return;const vs=SY.getVoices().filter(v=>/^fr/i.test(v.lang));
-  VOICE=vs.find(v=>/thomas|daniel|paul|henri|nicolas|mathieu|antoine/i.test(v.name)&&/fr-FR/i.test(v.lang))||vs.find(v=>/fr-FR/i.test(v.lang))||vs[0]||null;}
+function score(v){let x=0;const n=v.name;if(/premium|enhanced|amélior|natural|neural|online|siri/i.test(n))x+=10;if(/google/i.test(n))x+=6;
+  if(/fr-FR/i.test(v.lang))x+=2;if(/compact|espeak|eloquence/i.test(n))x-=8;if(/grandpa|grandma|bahh|bells|boing|bubbles|cellos|wobble|jester|organ|superstar|trinoids|whisper|zarvox|albert|bad news|good news|fred|junior|kathy|ralph/i.test(n))x-=30;return x;}
+let VOICES=[];
+function pickVoice(){if(!SY)return;VOICES=SY.getVoices().filter(v=>/^fr/i.test(v.lang)&&score(v)>-20).sort((a,b)=>score(b)-score(a));
+  const saved=store.get('ld-voice');VOICE=VOICES.find(v=>v.name===saved)||VOICES[0]||null;renderVox();}
+function renderVox(){const l=$('#voxlist');if(!l)return;l.innerHTML='';
+  if(!VOICES.length){l.innerHTML='<p class="vx-empty">Aucune voix française trouvée sur cet appareil.</p>';return;}
+  VOICES.slice(0,10).forEach(v=>{const b=document.createElement('button');b.className='vx'+(VOICE===v?' cur':'');
+    b.innerHTML='<span></span><small></small>';b.querySelector('span').textContent=v.name.replace(/\s*\(.*?\)\s*/g,' ').trim();b.querySelector('small').textContent=(score(v)>=6?'Qualité supérieure · ':'')+v.lang;
+    b.onclick=e=>{e.stopPropagation();VOICE=v;store.set('ld-voice',v.name);st.voice=true;$('#bVoix').setAttribute('aria-pressed',true);renderVox();test();};l.appendChild(b);});}
+function test(){if(!SY||!VOICE)return;try{SY.cancel();const u=new SpeechSynthesisUtterance('La pluie ne lave jamais Westale.');u.voice=VOICE;u.lang=VOICE.lang;u.rate=RATE;u.pitch=1;SY.speak(u);}catch(e){}}
+const RATE=.96;
 if(SY){pickVoice();SY.onvoiceschanged=pickVoice;}
 function say(txt,done){const clean=txt.replace(/[«»]/g,'').replace(/^—\s*/,'').trim();
   let fired=false;const fin=()=>{if(fired)return;fired=true;st.speaking=false;master();$('.voice').classList.remove('on');done();};
   if(!clean){setTimeout(fin,300);return;}
-  if(st.voice&&SY){try{SY.cancel();const u=new SpeechSynthesisUtterance(clean);u.lang='fr-FR';if(VOICE)u.voice=VOICE;u.rate=.9;u.pitch=.82;
+  if(st.voice&&SY){try{SY.cancel();const u=new SpeechSynthesisUtterance(clean);u.lang=VOICE?VOICE.lang:'fr-FR';if(VOICE)u.voice=VOICE;u.rate=RATE;u.pitch=1;
       u.onend=fin;u.onerror=fin;st.speaking=true;master();$('.voice').classList.add('on');SY.speak(u);
       st.safety=setTimeout(fin,1800+clean.length*110);return;}catch(e){}}
   setTimeout(fin,1400+clean.length*52);}
@@ -382,7 +399,7 @@ function startAct(a){st.act=a;actL.innerHTML='';hintEl(a.hint);const pos=a.pct?[
     z.addEventListener('pointermove',mv);z.addEventListener('pointerdown',e=>{if(mv(e)<60){cue('sting');actDone();}});actL.prepend(z);}
   else if(a.type==='hold'){const h=document.createElement('button');h.className='holdb';h.innerHTML='<svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="50"/></svg><span>Maintenir</span>';
     const c=h.querySelector('circle');let p=0,on=false,lt=0;const loop=t=>{if(!st.act)return;const dt=lt?(t-lt)/1000:0;lt=t;p=Math.max(0,Math.min(1,p+(on?dt/1.9:-dt/1.2)));
-      c.style.strokeDashoffset=314*(1-p);frame.style.filter=on?'brightness('+(1-p*.35)+')':'';if(AU.C&&on)AU.heart.gain.setTargetAtTime(.6+p*.6,AU.C.currentTime,.1);
+      c.style.strokeDashoffset=314*(1-p);frame.style.filter=on?'brightness('+(1-p*.35)+')':'';if(AU.C&&on)AU.heart.gain.setTargetAtTime(.25+p*.3,AU.C.currentTime,.1);
       if(p>=1){frame.style.filter='';actDone(a.push?'push':'');return;}requestAnimationFrame(loop);};requestAnimationFrame(loop);
     h.addEventListener('pointerdown',e=>{e.stopPropagation();on=true;h.setPointerCapture(e.pointerId);});['pointerup','pointercancel','pointerleave'].forEach(k=>h.addEventListener(k,()=>on=false));
     h.onclick=e=>e.stopPropagation();actL.prepend(h);}
@@ -424,14 +441,17 @@ $('#scr').addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;});
 $('#scr').addEventListener('pointerup',e=>{if(sx===null||!st.started)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
   if(e.target.closest('#act>*:not(.hint)'))return;if(st.act||Date.now()<(st.lock||0))return;
   if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev();}else if(Math.abs(dx)<12&&Math.abs(dy)<12)next();});
-addEventListener('keydown',e=>{if(!st.started)return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();st.act?actDone():next();}
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#vox').classList.remove('on');if(!st.started)return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();st.act?actDone():next();}
   if(e.key==='ArrowLeft')prev();if(e.key==='Enter'&&st.act)actDone();if(e.key==='Escape')$('#toc').classList.remove('on');});
 /* ---------- commandes ---------- */
 function tog(id,key){const b=$(id);b.onclick=e=>{e.stopPropagation();st[key]=!st[key];b.setAttribute('aria-pressed',st[key]);
   if(key==='sound'){audioInit();if(AU.C&&AU.C.state==='suspended')AU.C.resume();master();}
   if(key==='voice'&&!st.voice)hush();
   if(key==='auto'&&st.auto&&!st.act&&!st.speaking)next();};}
-tog('#bAuto','auto');tog('#bSon','sound');tog('#bVoix','voice');
+tog('#bAuto','auto');tog('#bSon','sound');
+$('#bVoix').onclick=e=>{e.stopPropagation();pickVoice();$('#vox').classList.add('on');};
+$('#voxOff').onclick=e=>{e.stopPropagation();st.voice=!st.voice;$('#bVoix').setAttribute('aria-pressed',st.voice);$('#voxOff').textContent=st.voice?'Couper la voix':'Activer la voix';if(!st.voice)hush();};
+$('#voxClose').onclick=e=>{e.stopPropagation();if(SY)SY.cancel();$('#vox').classList.remove('on');};
 if(!SY){$('#bVoix').hidden=true;st.voice=false;}
 $('#bPrev').onclick=e=>{e.stopPropagation();prev();};
 $('#bToc').onclick=e=>{e.stopPropagation();$('#toc').classList.add('on');};
@@ -452,14 +472,14 @@ layout();
 """
 
 MIX = {
-    "cover": dict(rain=.16, drone=.2), "rain": dict(rain=.42, drone=.16), "neon": dict(rain=.12, drone=.22, buzz=.1),
-    "room": dict(drone=.32, rain=.05), "search": dict(drone=.28, heart=.3, bpm=62), "board": dict(drone=.34, heart=.4, bpm=66),
-    "stair": dict(drone=.38, wind=.3, heart=.5, bpm=84), "tense": dict(drone=.42, heart=.75, bpm=112, wind=.12),
-    "siren": dict(siren=.06, rain=.22, drone=.18), "silence": dict(drone=.1), "attic": dict(wind=.12, drone=.26),
-    "carnet": dict(rain=.1, drone=.3, heart=.32, bpm=60), "storm": dict(rain=.7, drone=.28, heart=.5, bpm=96),
-    "panic": dict(rain=.85, drone=.4, heart=1, bpm=138), "after": dict(ring=.035, drone=.16), "redm": dict(drone=.34, heart=.45, bpm=70, rain=.22),
-    "mother": dict(drone=.28, heart=.35, bpm=72), "truth": dict(drone=.45, heart=.55, bpm=80), "dawn": dict(wind=.12, pad=.07, drone=.08),
-    "birds": dict(wind=.08, pad=.13, birds=.45),
+    "cover": dict(rain=.06, drone=.1), "rain": dict(rain=.12, drone=.08), "neon": dict(rain=.04, drone=.1, buzz=.04),
+    "room": dict(drone=.14, rain=.02), "search": dict(drone=.12, heart=.14, bpm=62), "board": dict(drone=.14, heart=.18, bpm=66),
+    "stair": dict(drone=.16, wind=.1, heart=.22, bpm=84), "tense": dict(drone=.18, heart=.32, bpm=112, wind=.05),
+    "siren": dict(siren=.025, rain=.07, drone=.08), "silence": dict(drone=.05), "attic": dict(wind=.05, drone=.11),
+    "carnet": dict(rain=.03, drone=.13, heart=.14, bpm=60), "storm": dict(rain=.2, drone=.12, heart=.22, bpm=96),
+    "panic": dict(rain=.28, drone=.18, heart=.45, bpm=138), "after": dict(ring=.012, drone=.07), "redm": dict(drone=.14, heart=.2, bpm=70, rain=.07),
+    "mother": dict(drone=.12, heart=.15, bpm=72), "truth": dict(drone=.18, heart=.24, bpm=80), "dawn": dict(wind=.05, pad=.04, drone=.04),
+    "birds": dict(wind=.03, pad=.07, birds=.25),
 }
 
 js = JS.replace("__BEATS__", json.dumps(BEATS, ensure_ascii=False)).replace("__CHAPS__", json.dumps(CHAPS, ensure_ascii=False)) \
@@ -482,6 +502,10 @@ page = """<!DOCTYPE html>
 <nav id="ctl"><button id="bPrev" aria-label="Plan précédent">‹</button><button id="bAuto" aria-pressed="true">Auto</button><button id="bVoix" aria-pressed="true">Voix</button><button id="bSon" aria-pressed="true">Son</button><button id="bToc" aria-label="Chapitres">☰</button></nav>
 <div class="over" id="card"><div class="n"></div><div class="t"></div></div>
 <div class="over" id="toc">%s</div>
+<div class="over" id="vox"><h2>Voix du narrateur</h2><p class="vx-tip">Touche une voix pour l’écouter. Les voix marquées « qualité supérieure » sont les plus naturelles.</p>
+<div id="voxlist"></div>
+<p class="vx-tip">Pour une voix plus humaine, télécharge une voix française « Améliorée » ou « Premium » : sur iPhone dans Réglages › Accessibilité › Contenu énoncé › Voix › Français, puis recharge cette page.</p>
+<div><button class="gbtn" id="voxOff">Couper la voix</button><button class="gbtn main" id="voxClose">Continuer</button></div></div>
 <div class="over" id="end"><p class="fin">FIN</p><div class="ded">Joyeuse fête des pères, je t’aime énormément papa.</div>
 <div><button class="gbtn main" id="replay">Revoir le film</button><a class="gbtn" href="index.html#chapitre-1">Lire le texte intégral</a></div></div>
 <div class="over on" id="gate"><h1>LA DISPARUE</h1><p>Un film noir interactif, raconté à voix haute.</p><p>Laisse-toi guider. Touche l’écran pour avancer, et agis quand l’histoire te le demande.</p>
