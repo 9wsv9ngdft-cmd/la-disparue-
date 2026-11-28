@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320" role="img">
+<title>Le carnet s'ouvre : Il oublie encore.</title>
+<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"><animate attributeName="seed" values="1;2;3;4;5" dur=".5s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/></filter><radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient></defs>
+<style>.pg{transform-origin:240px 160px;animation:pg 8s ease-in-out infinite}
+@keyframes pg{0%,10%{transform:scaleX(1)}30%,100%{transform:scaleX(-1)}}
+.t{opacity:0;animation:t 8s ease-in-out infinite}.t2{animation-delay:.6s}.t3{animation-delay:1.2s}
+@keyframes t{0%,35%{opacity:0}48%,88%{opacity:1}96%,100%{opacity:0}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="480" height="320" fill="#141618"/>
+<path d="M40 70q100-14 200 8 100-22 200-8v190q-100-14-200 8-100-22-200-8z" fill="#4a2f1c"/>
+<path d="M52 78q92-12 186 8v178q-94-20-186-8z" fill="#ddd2b9"/>
+<path d="M242 86q94-20 186-8v178q-92-12-186 8z" fill="#e2d8c1"/>
+<g font-family="'Brush Script MT','Segoe Script',cursive" font-style="italic" fill="#1d1612" text-anchor="middle">
+<text class="t" x="335" y="140" font-size="24">Il oublie encore.</text>
+<text class="t t2" x="335" y="182" font-size="15">Les médecins disent que c’est normal.</text>
+<text class="t t3" x="335" y="216" font-size="14">Un jour, il faudra qu’il accepte la vérité.</text></g>
+<path class="pg" d="M242 86q94-20 186-8v178q-92-12-186 8z" fill="#d4c8ad" stroke="#a99d84"/>
+<rect width="480" height="320" fill="url(#vig)"/><rect width="480" height="320" filter="url(#grain)" pointer-events="none"/></svg>

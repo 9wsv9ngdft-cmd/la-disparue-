@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320" role="img">
+<title>« Souviens-toi. » écrit à la main</title>
+<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"><animate attributeName="seed" values="1;2;3;4;5" dur=".5s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/></filter>
+<linearGradient id="pap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2d8c3"/><stop offset="1" stop-color="#c8bca2"/></linearGradient></defs>
+<style>.ink{fill:transparent;stroke:#1d1814;stroke-width:1.1;stroke-dasharray:900;stroke-dashoffset:900;animation:wr 7s ease-in-out infinite}
+@keyframes wr{0%{stroke-dashoffset:900;fill:transparent}45%{stroke-dashoffset:0;fill:transparent}55%{fill:#1d1814}88%{fill:#1d1814;stroke-dashoffset:0;opacity:1}96%,100%{opacity:0;fill:#1d1814;stroke-dashoffset:0}}
+.ul{stroke:#a3121c;stroke-width:4;stroke-linecap:round;fill:none;stroke-dasharray:1;stroke-dashoffset:1;animation:ul 7s ease-in-out infinite}
+@keyframes ul{0%,52%{stroke-dashoffset:1;opacity:1}62%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}96%,100%{opacity:0;stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="480" height="320" fill="#0d0b09"/>
+<g transform="rotate(-3 240 160)">
+<rect x="50" y="60" width="380" height="200" fill="#ddd2bb"/>
+<g stroke="#b9ac90" stroke-width=".8"><line x1="50" y1="92" x2="430" y2="92"/><line x1="50" y1="120" x2="430" y2="120"/><line x1="50" y1="148" x2="430" y2="148"/><line x1="50" y1="176" x2="430" y2="176"/><line x1="50" y1="204" x2="430" y2="204"/><line x1="50" y1="232" x2="430" y2="232"/></g>
+<line x1="88" y1="60" x2="88" y2="260" stroke="#c98a8a" stroke-width="1"/>
+<text class="ink" x="240" y="178" text-anchor="middle" font-family="'Brush Script MT','Segoe Script','Lucida Handwriting',cursive" font-style="italic" font-size="58">Souviens-toi.</text>
+<path class="ul" pathLength="1" d="M120 200q60 8 120 2t118 4"/>
+</g>
+<rect width="480" height="320" filter="url(#grain)" pointer-events="none"/></svg>

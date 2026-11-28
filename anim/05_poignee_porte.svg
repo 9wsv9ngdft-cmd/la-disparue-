@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320" role="img">
+<title>Poignée de porte qui s'abaisse</title>
+<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"><animate attributeName="seed" values="1;2;3;4;5" dur=".5s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/></filter><radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe0a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe0a0" stop-opacity="0"/></linearGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4c27a"/><stop offset="1" stop-color="#7d5a22"/></linearGradient></defs>
+<style>.h{transform-origin:300px 160px;animation:h 6s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes h{0%,15%{transform:rotate(0)}45%,70%{transform:rotate(34deg)}85%,100%{transform:rotate(0)}}
+.gap{animation:g 6s ease-in-out infinite}@keyframes g{0%,35%{opacity:.25}55%,72%{opacity:1}90%,100%{opacity:.25}}
+.ray{transform-origin:110px 160px;animation:rr 6s ease-in-out infinite}@keyframes rr{0%,35%{transform:scaleX(.2);opacity:0}58%,72%{transform:scaleX(1);opacity:.9}92%,100%{transform:scaleX(.2);opacity:0}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="480" height="320" fill="#0d0b0a"/>
+<rect x="110" y="0" width="300" height="320" fill="#241b15"/>
+<g fill="none" stroke="#17110d" stroke-width="4"><rect x="140" y="24" width="240" height="120"/><rect x="140" y="176" width="240" height="120"/></g>
+<rect class="gap" x="106" y="0" width="5" height="320" fill="#ffe0a0"/>
+<path class="ray" d="M106 0L0 0 0 320 106 320z" fill="url(#beam)" transform="scale(-1 1) translate(-212 0)"/>
+<rect x="285" y="128" width="30" height="80" rx="6" fill="url(#brass)"/><rect x="295" y="178" width="10" height="16" rx="3" fill="#1a120a"/>
+<g class="h"><circle cx="300" cy="160" r="11" fill="url(#brass)"/><path d="M300 152h-86q-8 0-8 8t8 8h86z" fill="url(#brass)"/><path d="M214 152h86" stroke="#f3dca6" stroke-width="1.5" opacity=".7"/></g>
+<rect width="480" height="320" fill="url(#vig)"/><rect width="480" height="320" filter="url(#grain)" pointer-events="none"/></svg>

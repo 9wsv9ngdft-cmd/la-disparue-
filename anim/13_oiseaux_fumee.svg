@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320" role="img">
+<title>Aube au cimetière : oiseaux et fumée de cheminée</title>
+<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"><animate attributeName="seed" values="1;2;3;4;5" dur=".5s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/></filter><radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4552"/><stop offset=".7" stop-color="#9aa0a3"/><stop offset="1" stop-color="#d9c2a4"/></linearGradient>
+<filter id="sm"><feGaussianBlur stdDeviation="4"/></filter></defs>
+<style>.bd{fill:none;stroke:#1d2228;stroke-width:2;animation:bd linear infinite}@keyframes bd{to{transform:translate(560px,-40px)}}
+.s{animation:s 7s linear infinite;opacity:0}.s2{animation-delay:-2.3s}.s3{animation-delay:-4.6s}
+@keyframes s{0%{transform:translate(0,0) scale(.5);opacity:0}20%{opacity:.6}100%{transform:translate(50px,-150px) scale(2.2);opacity:0}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="480" height="320" fill="url(#sk)"/>
+<path fill="#4b535b" d="M330 250v-70l40-30 40 30v70z"/><rect x="390" y="140" width="12" height="30" fill="#4b535b"/>
+<g filter="url(#sm)" fill="#e8e6e2"><circle class="s" cx="396" cy="134" r="10"/><circle class="s s2" cx="396" cy="134" r="10"/><circle class="s s3" cx="396" cy="134" r="10"/></g>
+<path fill="#2c333a" d="M0 320V262h480v58z"/>
+<path fill="#6d7076" d="M110 268v-60q0-30 40-30t40 30v60z"/>
+<text x="150" y="232" text-anchor="middle" font-family="Georgia,serif" font-size="16" letter-spacing="4" fill="#33363b">EMMA</text>
+<g transform="translate(80 268)"><path d="M0 0q4-90 2-150l-40-50 6-4 36 44q4-36 20-66l7 3q-18 40-16 78l34-34 6 5-40 46q-4 70 4 128z" fill="#2c333a" transform="scale(.7 .7)"/></g>
+<path class="bd" style="animation-delay:-0.0s;animation-duration:14.0s" d="M0 0q6-6 12 0q6-6 12 0" transform="translate(-30 60)"/><path class="bd" style="animation-delay:-2.3s;animation-duration:17.0s" d="M0 0q6-6 12 0q6-6 12 0" transform="translate(-48 97)"/><path class="bd" style="animation-delay:-4.6s;animation-duration:20.0s" d="M0 0q6-6 12 0q6-6 12 0" transform="translate(-66 134)"/><path class="bd" style="animation-delay:-6.9s;animation-duration:14.0s" d="M0 0q6-6 12 0q6-6 12 0" transform="translate(-84 91)"/><path class="bd" style="animation-delay:-9.2s;animation-duration:17.0s" d="M0 0q6-6 12 0q6-6 12 0" transform="translate(-102 128)"/><path class="bd" style="animation-delay:-11.5s;animation-duration:20.0s" d="M0 0q6-6 12 0q6-6 12 0" transform="translate(-120 85)"/>
+<rect width="480" height="320" fill="url(#vig)"/><rect width="480" height="320" filter="url(#grain)" pointer-events="none"/></svg>
